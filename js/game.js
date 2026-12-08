@@ -1,6 +1,6 @@
 'use strict';
-/* AETHER CLASH - 1 player vs bot test build
-   Controls: A/D move, W jump, S block, J Skill 1, K Skill 2 (Turbo), L Skill 3, P pause */
+/* LOLATURBO - 1 player vs COM test build
+   Controls: A/D move, W jump, S block, I Basic, J Skill 1, K Skill 2 (Turbo), L Skill 3, Q Blink, P pause */
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const W = 1280, H = 720, GROUND = 642;
@@ -24,7 +24,7 @@ loadImg('stage_colosseum', 'assets/stage-colosseum.webp');
 loadImg('girl_cutin2', 'assets/sprites/girl_cutin2.webp');
 
 /* ---------------- Settings ---------------- */
-const SET_KEY = 'aetherClashSettings';
+const SET_KEY = 'lolaturboSettings';
 let settings = { master: 80, music: 40, sfx: 80, diff: 'normal', time: 99, rounds: 2, hpbar: 'normal' };
 try { const s = JSON.parse(localStorage.getItem(SET_KEY)); if (s) settings = Object.assign(settings, s); } catch (e) {}
 if (settings.hpbar === 'extra') settings.hpbar = 'thick';
@@ -135,15 +135,15 @@ const ATK = {
   basicL: { name: 'Left Jab', startup: 0.04, active: 0.10, recovery: 0.15, dmg: 2, range: 100, knock: 110, stunT: 0.22, hitstop: 0.04, fx: 'hit', fxSize: 150 },
   basicKick: { name: 'Slam Kick', startup: 0.08, active: 0.14, recovery: 0.26, dmg: 4, range: 108, knock: 260, stunT: 0.50, hitstop: 0.06, fx: 'hit', fxSize: 190, slamGround: true, poseKey: 'kick' },
   airBasic: { name: 'Flying Kick', startup: 0.05, active: 0.14, recovery: 0.16, dmg: 3, range: 105, knock: 200, stunT: 0.30, hitstop: 0.05, fx: 'hit', fxSize: 170, juggle: true, poseKey: 'airkick' },
-  j: { name: 'Aether Rush', startup: 0.07, active: 0.12, recovery: 0.17, dmg: 4,  range: 108, knock: 150, stunT: 0.30, hitstop: 0.055, fx: 'gold_slash', fxSize: 250, dash: 360 },
-  j2: { name: 'Aether Rush 2', startup: 0.06, active: 0.1, recovery: 0.14, dmg: 4, range: 112, knock: 180, stunT: 0.26, hitstop: 0.06, fx: 'gold_slash', fxSize: 240, dash: 300 },
-  j3: { name: 'Aether Rush 3', startup: 0.06, active: 0.11, recovery: 0.15, dmg: 4, range: 112, knock: 210, stunT: 0.34, hitstop: 0.07, fx: 'bolt', fxSize: 240, launchSmall: true, dash: 300 },
-  j4: { name: 'Aether Rush Kick', startup: 0.07, active: 0.12, recovery: 0.18, dmg: 3, range: 125, knock: 200, stunT: 0.50, hitstop: 0.07, fx: 'hit', fxSize: 240, launchMid: true, poseKey: 'kick', dash: 300 },
+  j: { name: 'Turbo Rush', startup: 0.07, active: 0.12, recovery: 0.17, dmg: 4,  range: 108, knock: 150, stunT: 0.30, hitstop: 0.055, fx: 'gold_slash', fxSize: 250, dash: 360 },
+  j2: { name: 'Turbo Rush 2', startup: 0.06, active: 0.1, recovery: 0.14, dmg: 4, range: 112, knock: 180, stunT: 0.26, hitstop: 0.06, fx: 'gold_slash', fxSize: 240, dash: 300 },
+  j3: { name: 'Turbo Rush 3', startup: 0.06, active: 0.11, recovery: 0.15, dmg: 4, range: 112, knock: 210, stunT: 0.34, hitstop: 0.07, fx: 'bolt', fxSize: 240, launchSmall: true, dash: 300 },
+  j4: { name: 'Turbo Rush Kick', startup: 0.07, active: 0.12, recovery: 0.18, dmg: 3, range: 125, knock: 200, stunT: 0.50, hitstop: 0.07, fx: 'hit', fxSize: 240, launchMid: true, poseKey: 'kick', dash: 300 },
   j5: { name: 'Air Rave', startup: 0.05, active: 0.13, recovery: 0.16, dmg: 3, range: 125, knock: 40, stunT: 0.50, hitstop: 0.05, fx: 'gold_slash', fxSize: 230, juggle: true, rise: 720, dash: 380 },
   j6: { name: 'Air Rave Slam', startup: 0.06, active: 0.14, recovery: 0.30, dmg: 5, range: 135, knock: 100, stunT: 0.50, hitstop: 0.08, fx: 'star', fxSize: 290, juggle: true, slamDown: true, dash: 300 },
-  l: { name: 'Aether Burst', startup: 0.20, active: 0.24, recovery: 0.34, dmg: 5, range: 175, knock: 240, stunT: 0.50, hitstop: 0.10, cost: 30, fx: 'star', fxSize: 300, launchSmall: true },
-  l2: { name: 'Aether Burst 2', startup: 0.08, active: 0.16, recovery: 0.26, dmg: 6, range: 130, knock: 60, stunT: 0.60, hitstop: 0.08, fx: 'bolt', fxSize: 300, launchBig: true, rise: 800 },
-  l3: { name: 'Aether Burst 3', startup: 0.06, active: 0.14, recovery: 0.40, dmg: 0, range: 130, knock: 0, stunT: 0.30, hitstop: 0.05, fx: 'star', fxSize: 240, noHit: true, frogFinish: true },
+  l: { name: 'Turbo Burst', startup: 0.20, active: 0.24, recovery: 0.34, dmg: 5, range: 175, knock: 240, stunT: 0.50, hitstop: 0.10, cost: 30, fx: 'star', fxSize: 300, launchSmall: true },
+  l2: { name: 'Turbo Burst 2', startup: 0.08, active: 0.16, recovery: 0.26, dmg: 6, range: 130, knock: 60, stunT: 0.60, hitstop: 0.08, fx: 'bolt', fxSize: 300, launchBig: true, rise: 800 },
+  l3: { name: 'Turbo Burst 3', startup: 0.06, active: 0.14, recovery: 0.40, dmg: 0, range: 130, knock: 0, stunT: 0.30, hitstop: 0.05, fx: 'star', fxSize: 240, noHit: true, frogFinish: true },
   swipe: { name: 'Swipe', startup: 0.24, active: 0.16, recovery: 0.38, dmg: 5,  range: 122, knock: 160, stunT: 0.30, hitstop: 0.055, fx: 'hit' },
   charge:{ name: 'Charge', startup: 0.38, active: 0.42, recovery: 0.50, dmg: 8, range: 105, knock: 300, stunT: 0.42, hitstop: 0.09, fx: 'hit' },
   slam:  { name: 'Ground Slam', startup: 0.46, active: 0.18, recovery: 0.60, dmg: 10, range: 165, knock: 240, stunT: 0.50, hitstop: 0.12, fx: 'hit', fxSize: 250 },
@@ -174,11 +174,11 @@ const ATK = {
 /* ---------------- Characters ---------------- */
 let selChar = 'lola', selBot = 'bear', selMap = 'temple';
 const CHARS = {
-  lola: { name: 'LOLATURBO', hasFrog: true, drawH: 372, aspect: 560 / 520, runDur: 0.085, fxY: 200, cutin: 'girl_cutin2', ultiName: 'AETHER BURST', chainDefs: [ATK.j2, ATK.j3, ATK.j4, ATK.j5, ATK.j6], frogStyle: 'deluxe',
+  lola: { name: 'LOLATURBO', hasFrog: true, drawH: 372, aspect: 560 / 520, runDur: 0.085, fxY: 200, cutin: 'girl_cutin2', ultiName: 'TURBO BURST', chainDefs: [ATK.j2, ATK.j3, ATK.j4, ATK.j5, ATK.j6], frogStyle: 'deluxe',
     poses: { idle: 'girl_idle', run: ['girl_run1', 'girl_run2', 'girl_run3', 'girl_run4', 'girl_run5'], jump: 'girl_jump', block: 'girl_block', hurt: 'girl_hurt', cast: 'girl_cast', kick: 'kick_v1', airKick: 'airkick_v1',
       basic: { startup: 'girl_basic_guard', active: ['girl_basic_full', 'girl_basic_full2'], activeL: ['girl_basic_l_full', 'girl_basic_l_hook'], recovery: 'girl_basic_return', recoveryL: 'girl_basic_l_return' }, j: 'girl_punch', k: 'girl_cast', l: 'girl_dash' },
     skills: { basic: ATK.basic, j: ATK.j, k: null, l: ATK.l }, ultiDefs: [ATK.l2, ATK.l3],
-    skillNames: { basic: 'Jab / Kick Combo', j: 'Aether Rush', k: 'Giant Turbo Crush', l: 'Aether Burst' },
+    skillNames: { basic: 'Jab / Kick Combo', j: 'Turbo Rush', k: 'Giant Turbo Crush', l: 'Turbo Burst' },
     icons: { basic: 'girl_basic_full.webp', j: 'girl_punch.webp', k: 'frog_fly.webp', l: 'girl_dash.webp' } },
   lola2: { name: 'LOLATURBO CRIMSON', hasFrog: true, drawH: 372, aspect: 560 / 520, runDur: 0.13, fxY: 200, cutin: 'girl_cutin2', ultiName: 'CRIMSON NOVA', chainDefs: [ATK.cJ2, ATK.cJ2, ATK.cJ4, ATK.cJ5, ATK.cJ6], frogStyle: 'meteor',
     poses: { idle: 'l2_idle', run: ['l2_walk1', 'l2_walk2'], jump: 'l2_jump', block: 'l2_block', hurt: 'l2_hurt', cast: 'l2_heavy', kick: 'kick_v2', airKick: 'kick_v2',
