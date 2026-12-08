@@ -907,7 +907,7 @@ function announce(txt, ms) {
 
 
 function startMatch() {
-  if (IS_TOUCH) { try { const de = document.documentElement; if (de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(() => {}); if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }
+  if (IS_TOUCH) goFullscreen();
   G.winsP = 0; G.winsB = 0; G.round = 1;
   const C = CHARS[selChar];
   el('name-p').textContent = C.name; el('name-b').textContent = BOTS[selBot].name;
@@ -1106,12 +1106,17 @@ applyHpBar();
 // ---------- mobile touch controls ----------
 const IS_TOUCH = (() => { try { return ('ontouchstart' in window) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0) || (window.matchMedia && matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
 if (IS_TOUCH && document.body) document.body.classList.add('is-touch');
+function goFullscreen() {
+  try {
+    if (document.fullscreenElement) return;
+    const de = document.documentElement;
+    if (de.requestFullscreen) de.requestFullscreen().catch(() => {});
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+  } catch (e) {}
+}
 const fsBtn = el('fs-btn');
 if (fsBtn) fsBtn.addEventListener('click', () => {
-  try {
-    if (document.fullscreenElement) { document.exitFullscreen(); }
-    else { const de = document.documentElement; if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); }
-  } catch (e) {}
+  try { if (document.fullscreenElement) document.exitFullscreen(); else goFullscreen(); } catch (e) {}
 });
 const touchUI = document.getElementById('touch-ui');
 let touchFrame = 0;
