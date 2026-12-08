@@ -122,6 +122,9 @@ button:hover { filter: brightness(1.12); }
 .round-label { font-size: 0.859cqw; letter-spacing: 3px; color: #c9a6ff; font-weight: 700; text-shadow: 0 1px 0.312cqw rgba(0, 0, 0, .8); }
 .timer { margin-top: 2px; font-size: 2.656cqw; font-weight: 900; font-style: italic; color: #fff; background: linear-gradient(180deg, #2a1660, #170b38); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); padding: 0.781cqw 1.719cqw; filter: drop-shadow(0 0 0.703cqw rgba(139, 61, 255, .8)); }
 .pause-btn { pointer-events: auto; margin-top: 0.469cqw; background: #241547; border: 1.5px solid #7b4fe0; color: #e9e2ff; font-weight: 800; clip-path: polygon(0.625cqw 0, 100% 0, calc(100% - 0.625cqw) 100%, 0 100%); padding: 3px 1.094cqw; cursor: pointer; }
+#fs-btn { display: none; position: absolute; top: 0.7cqw; right: 0.7cqw; width: 3cqw; height: 3cqw; z-index: 80; align-items: center; justify-content: center; background: rgba(23, 12, 48, .72); border: 2px solid #9e70ff; border-radius: 0.5cqw; cursor: pointer; padding: 0; }
+body.is-touch #fs-btn { display: flex; }
+#fs-btn svg { width: 62%; height: 62%; }
 #announce { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 5; }
 #announce img { max-width: 58cqw; max-height: 42cqw; width: auto; height: auto; }
 #combo { position: absolute; left: 2.031cqw; top: 10cqw; z-index: 5; font-size: 2.656cqw; font-weight: 900; font-style: italic; color: #c9a6ff; text-shadow: 0 0 1.25cqw rgba(158, 112, 255, .85), 2px 2px 0 #2a1060; }
