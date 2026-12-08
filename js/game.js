@@ -1106,6 +1106,13 @@ applyHpBar();
 // ---------- mobile touch controls ----------
 const IS_TOUCH = (() => { try { return ('ontouchstart' in window) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0) || (window.matchMedia && matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
 if (IS_TOUCH && document.body) document.body.classList.add('is-touch');
+const fsBtn = el('fs-btn');
+if (fsBtn) fsBtn.addEventListener('click', () => {
+  try {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else { const de = document.documentElement; if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); }
+  } catch (e) {}
+});
 const touchUI = document.getElementById('touch-ui');
 let touchFrame = 0;
 function syncTouchUI() {
