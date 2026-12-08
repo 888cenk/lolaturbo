@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>LOLATURBO - 1v1 Fighter (Test Build v61)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ MENU (real HTML UI) ============ -->
+  <section id="screen-menu" class="screen active menu-screen">
+    <div class="menu-wrap">
+      <div class="menu-left">
+        <img class="game-title-img" src="assets/ui/title.webp" alt="LOLATURBO">
+        <div class="menu-panel">
+        <button id="btn-versus" class="row-btn row-versus" type="button" aria-label="1P vs COM"></button>
+        <button id="btn-settings" class="row-btn row-settings" type="button" aria-label="Settings"></button>
+        <button id="btn-help" class="row-btn row-help" type="button" aria-label="Help"></button>
+        </div>
+        <div class="menu-diff">
+          <span class="menu-diff-label">DIFFICULTY</span>
+          <div class="diff-pills">
+            <button class="pill-img pill-easy" data-diff="easy" type="button" aria-label="Easy"></button>
+            <button class="pill-img pill-normal selected" data-diff="normal" type="button" aria-label="Normal"></button>
+            <button class="pill-img pill-hard" data-diff="hard" type="button" aria-label="Hard"></button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-art">
+        <img class="menu-girl" src="assets/sprites/girl_idle.webp" alt="LOLATURBO">
+        <img class="menu-frog" src="assets/sprites/frog_idle.webp" alt="Turbo companion">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="screen-settings" class="screen panel-screen">
+    <div class="panel">
+      <h1>SETTINGS</h1>
+      <label class="row"><span>Master Volume</span><input id="set-master" type="range" min="0" max="100" value="80"><b id="val-master">80%</b></label>
+      <label class="row"><span>Music</span><input id="set-music" type="range" min="0" max="100" value="40"><b id="val-music">40%</b></label>
+      <label class="row"><span>Sound Effects</span><input id="set-sfx" type="range" min="0" max="100" value="80"><b id="val-sfx">80%</b></label>
+      <div class="row"><span>Difficulty (COM)</span>
+        <div class="set-pills" data-key="diff"><button data-val="easy" type="button">EASY</button><button data-val="normal" type="button">NORMAL</button><button data-val="hard" type="button">HARD</button></div></div>
+      <div class="row"><span>Round Time</span>
+        <div class="set-pills" data-key="time"><button data-val="60" type="button">60</button><button data-val="99" type="button">99</button><button data-val="120" type="button">120</button></div></div>
+      <div class="row"><span>Rounds To Win</span>
+        <div class="set-pills" data-key="rounds"><button data-val="1" type="button">1</button><button data-val="2" type="button">2</button><button data-val="3" type="button">3</button></div></div>
+      <div class="row"><span>HP Bar Thickness</span>
+        <div class="set-pills" data-key="hpbar"><button data-val="slim" type="button">SLIM</button><button data-val="normal" type="button">NORMAL</button><button data-val="thick" type="button">THICK</button></div></div>
+      <div class="panel-btns">
+        <button id="btn-settings-back" class="img-btn btn-back" aria-label="Back"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section id="screen-help" class="screen panel-screen">
+    <div class="panel">
+      <h1>HELP</h1>
+      <p class="help-sub">HOW TO PLAY</p>
+      <div class="help-grid">
+        <div class="help-row"><span class="key">A D</span><span>Move</span></div>
+        <div class="help-row"><span class="key">W</span><span>Jump</span></div>
+        <div class="help-row"><span class="key">S</span><span>Block</span></div>
+        <div class="help-row"><span class="key">I</span><span>Basic Attack (double punch, then slam kick - air = flying kick)</span></div>
+        <div class="help-row"><span class="key">J</span><span>Skill 1 - dash slash chain</span></div>
+        <div class="help-row"><span class="key">K</span><span>Skill 2 - Turbo Skill</span></div>
+        <div class="help-row"><span class="key">L</span><span>Ulti (needs 30 energy)</span></div>
+        <div class="help-row"><span class="key">Q</span><span>Blink - teleport forward</span></div>
+        <div class="help-row"><span class="key">P</span><span>Pause</span></div>
+      </div>
+      <p class="help-note">Beat the COM and win the rounds to win the match. Your Turbo joins Basic Attacks and Skill K.</p>
+      <div class="panel-btns">
+        <button id="btn-help-back" class="img-btn btn-back" aria-label="Back"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHARACTER SELECT ============ -->
+  <section id="screen-select" class="screen select-screen">
+    <h1 class="select-title">CHARACTER SELECT</h1>
+
+    <h3 class="pick-title">PLAYER</h3>
+    <div class="pick-grid" id="pick-char">
+      <div class="pick-card selected" data-char="lola">
+        <div class="card-art"><img class="char-img" src="assets/sprites/girl_idle.webp" alt="LOLATURBO"><img class="frog-img" src="assets/sprites/frog_idle.webp" alt="Turbo"></div>
+        <h2>LOLATURBO</h2><p>Classic purple armor + Turbo</p>
+      </div>
+      <div class="pick-card" data-char="lola2">
+        <div class="card-art"><img class="char-img" src="assets/sprites/l2_idle.webp" alt="LOLATURBO CRIMSON"><img class="frog-img" src="assets/sprites/frog_idle.webp" alt="Turbo"></div>
+        <h2>LOLATURBO CRIMSON</h2><p>Red armor version + Turbo</p>
+      </div>
+      <div class="pick-card" data-char="lola3">
+        <div class="card-art"><img class="char-img" src="assets/sprites/l3_idle.webp" alt="LOLATURBO AZURE"><img class="frog-img" src="assets/sprites/frog_idle.webp" alt="Turbo"></div>
+        <h2>LOLATURBO AZURE</h2><p>White-silver armor version + Turbo</p>
+      </div>
+    </div>
+
+    <h3 class="pick-title">COM</h3>
+    <div class="pick-grid" id="pick-bot">
+      <div class="pick-card selected" data-bot="bear">
+        <img src="assets/sprites/bear_idle.webp" alt="BEAR"><img class="partner-img" src="assets/sprites/partner_raccoon.webp" alt="Raccoon">
+        <h2>BEAR</h2><p>Real grizzly bear + Raccoon</p>
+      </div>
+      <div class="pick-card" data-bot="tiger">
+        <img src="assets/sprites/tig_idle.webp" alt="TIGER"><img class="partner-img" src="assets/sprites/partner_parrot.webp" alt="Parrot">
+        <h2>TIGER</h2><p>Real tiger - fast and feral + Parrot</p>
+      </div>
+      <div class="pick-card" data-bot="gorilla">
+        <img src="assets/sprites/gor_idle.webp" alt="GORILLA"><img class="partner-img" src="assets/sprites/partner_monkey.webp" alt="Monkey">
+        <h2>GORILLA</h2><p>Real gorilla - heavy hitter + Monkey</p>
+      </div>
+    </div>
+
+    <h3 class="pick-title">MAP SELECT</h3>
+    <div class="pick-grid maps" id="pick-map">
+      <div class="pick-card selected" data-map="temple">
+        <img src="assets/stage-temple.webp" alt="Temple Sunset">
+        <h2>TEMPLE SUNSET</h2><p>Japanese mountain temple</p>
+      </div>
+      <div class="pick-card" data-map="arena">
+        <img src="assets/menu-bg.webp" alt="Night Arena">
+        <h2>NIGHT ARENA</h2><p>Dark violet arena</p>
+      </div>
+      <div class="pick-card" data-map="colosseum">
+        <img src="assets/stage-colosseum.webp" alt="Colosseum">
+        <h2>COLOSSEUM</h2><p>Ancient Roman arena</p>
+      </div>
+    </div>
+
+    <div class="panel-btns">
+      <button id="btn-select-back" class="img-btn btn-back" aria-label="Back"></button>
+      <button id="btn-fight" class="img-btn btn-startmatch" aria-label="Start match"></button>
+    </div>
+  </section>
+
+  <!-- ============ FIGHT ============ -->
+  <section id="screen-fight" class="screen">
+    <div id="stage-wrap">
+    <div id="hud">
+      <div class="hud-side">
+        <div class="portrait"><img id="portrait-p" src="assets/ui/portrait_lola.webp" alt=""></div>
+        <div class="hud-main">
+          <div class="hud-name"><span id="name-p">LOLATURBO</span> <span class="pips" id="pips-p"></span></div>
+          <div class="hp-wrap" id="hpwrap-p"><div class="hp-ghost" id="ghost-p"></div><div class="hp-bar hp-p" id="hp-p"></div></div>
+          <div class="meter-wrap"><div class="meter-bar" id="meter-p"></div></div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="round-label" id="round-label">ROUND 1</div>
+        <div class="timer" id="timer">99</div>
+        <button id="btn-pause" class="pause-btn">II</button>
+      </div>
+      <div class="hud-side right">
+        <div class="portrait"><img id="portrait-b" src="assets/ui/portrait_bear.webp" alt=""></div>
+        <div class="hud-main">
+          <div class="hud-name"><span id="name-b">BEAR</span> <span class="pips" id="pips-b"></span></div>
+          <div class="hp-wrap flip" id="hpwrap-b"><div class="hp-ghost" id="ghost-b"></div><div class="hp-bar hp-b" id="hp-b"></div></div>
+          <div class="meter-wrap flip"><div class="meter-bar bear" id="meter-b"></div></div>
+        </div>
+      </div>
+    </div>
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div id="announce"><img id="announce-img" alt=""></div>
+      <div id="combo" class="hidden">0 HITS</div>
+      <div id="touch-ui">
+        <div id="stick"><span class="st-arrow su">&#9650;</span><span class="st-arrow sd">&#9660;</span><span class="st-arrow sl">&#9664;</span><span class="st-arrow sr">&#9654;</span><div id="stick-knob"></div></div>
+        <div class="tbtn accent-pink" id="tb-ulti"><b>ULTI</b></div>
+        <div class="tbtn" id="tb-j"><b>SKILL</b></div>
+        <div class="tbtn accent-orange" id="tb-k"><b>TURBO</b></div>
+        <div class="tbtn big" id="tb-i"><b>BASIC</b></div>
+        <div class="tbtn accent-blue small" id="tb-q"><b>BLINK</b></div>
+        <div class="tbtn" id="tb-block"><b>BLOCK</b></div>
+      </div>
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="pause-panel">
+          <h2>PAUSED</h2>
+          <button id="btn-resume" class="img-btn prow prow-resume" aria-label="Resume"></button>
+          <button id="btn-restart" class="img-btn prow prow-restart" aria-label="Restart"></button>
+          <button id="btn-quit" class="img-btn prow prow-quit" aria-label="Quit to menu"></button>
+        </div>
+      </div>
+      <div id="match-overlay" class="overlay hidden">
+        <img id="match-result-img" src="assets/announce/youwin.webp" alt="Match result">
+        <button id="btn-rematch" class="img-btn btn-rematch" aria-label="Rematch"></button>
+        <button id="btn-tomenu" class="img-btn btn-backtomenu" aria-label="Back to menu"></button>
+      </div>
+    </div>
+
+</section>
+
+</div>
+<script src="js/game.js"></script>
+  <div id="rotate-hint"><div class="rotate-box"><div class="rotate-phone"></div><p>ROTATE YOUR PHONE</p><span>LOLATURBO is played in landscape</span></div></div>
+</body>
+</html>
